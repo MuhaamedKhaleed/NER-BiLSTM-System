@@ -8,6 +8,10 @@ A local token tagger that groups labeled CSV rows into sentences, splits whole s
 - The from-scratch tiny BiLSTM mostly predicts the majority tag `O` on small CPU runs; token accuracy is not entity-span F1 and was misleading historically.
 - 38 offline tests (actual TensorFlow forward/loss, tiny synthetic epoch, Keras save/load, inference). Wiring evidence, not NER quality.
 
+![Entity spans by route](docs/figures/ner-span-errors.png)
+
+Both routes on the same WNUT17 test split, split into true positives, false positives and false negatives (`docs/quality-output.json`, `docs/contextual-alternative.md`). The BiLSTM's 1,048 misses dominate; the frozen-encoder head finds far more spans and also adds 283 false positives.
+
 ## Quickstart (fresh clone, about 1 minute)
 
 Needs Python 3.11 or 3.12 (locked wheels have no 3.13+ build), internet for the first install/downloads, ~2 GB free RAM.
